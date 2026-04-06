@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+#adContainer {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 320px;
+  z-index: 9999;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+video {
+  width: 100%;
+  border-radius: 10px;
+}
+
+#skipBtn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: black;
+  color: white;
+  border: none;
+  padding: 5px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="adContainer">
+  <button id="skipBtn">✕</button>
+  <video id="myVideo" autoplay muted>
+    <source src="https://drive.google.com/uc?export=download&id=1o_e9afCEKlJXScdb3FpVColsa_Vc_3Kh" type="video/mp4">
+  </video>
+</div>
+
+<script>
+var video = document.getElementById("myVideo");
+var ad = document.getElementById("adContainer");
+var skip = document.getElementById("skipBtn");
+
+// desaparecer al terminar
+video.onended = function() {
+  ad.style.display = "none";
+};
+
+// botón cerrar
+skip.onclick = function() {
+  ad.style.display = "none";
+};
+</script>
+
+</body>
+</html>
